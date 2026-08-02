@@ -8,23 +8,22 @@
 
 ## 当前状态 (最后更新: 2026-08-02 · by AI)
 
-- **阶段**: `项目初始化 — 等待用户确认需求`
-- **对应六步流程**: 第①步之前 — 填写项目上下文与需求文档
-- **上一步完成**: 已读取 standards/README.md 及 02~06 规范;已填写 00-project-context.md 和 01-requirements.md
-- **下一步 (TODO 第一条)**: 用户确认 00/01 文档内容无误后,进入六步流程第①步(建仓 + 配 Secrets)
+- **阶段**: `开发中 — US-1 项目骨架`
+- **对应六步流程**: 第②步 → 第③步 — 已开 feature 分支,进入模块化开发
+- **上一步完成**: 建仓 + 初始化提交已推送 main;用户确认需求;CD 押后
+- **下一步 (TODO 第一条)**: 开 feature 分支,创建项目骨架文件
 - **阻塞项**: 
   - ⚠️ **数据文件路径不可达**: `E:\develop\vibe_coding\banksys_sy_lixiaohua\data` 在当前环境中无法访问(E:盘不存在)。需用户确认数据实际位置,或将数据复制到项目 `data/` 目录。
-  - ⚠️ **等待用户确认** `00-project-context.md` 和 `01-requirements.md` 内容。
 
 ---
 
 ## 待办清单 (TODO,按优先级)
 
-- [ ] **用户确认** `00-project-context.md` 内容(技术栈、目录结构、端口、质量门槛)
-- [ ] **用户确认** `01-requirements.md` 内容(6 个用户故事 + 验收标准)
+- [x] **用户确认** `00-project-context.md` 内容(技术栈、目录结构、端口、质量门槛)
+- [x] **用户确认** `01-requirements.md` 内容(6 个用户故事 + 验收标准)
 - [ ] **解决数据访问问题**:确认数据文件实际路径,复制到项目 `data/` 目录或提供可访问路径
-- [ ] 六步流程第①步:创建 GitHub 仓库 `banksys_sy_lixiaohua`(开源),初始化基础结构
-- [ ] 六步流程第①步:提示用户配置 GitHub Secrets(`SSH_PRIVATE_KEY`/`SSH_HOST`/`SSH_USER`)
+- [x] 六步流程第①步:创建 GitHub 仓库 `banksys_sy_lixiaohua`(开源),初始化基础结构
+- [x] ~~六步流程第①步:提示用户配置 GitHub Secrets~~ → **CD 押后,跳过**
 - [ ] 六步流程第②步:从 main 开 feature 分支 `feature/1-init-project`
 - [ ] 实现 US-1:创建项目骨架(`app.py`、`pages/`、`src/`、`tests/`、`requirements.txt`、`requirements-dev.txt`、`Dockerfile`)
 - [ ] 实现 US-2:数据加载与预处理模块(`src/data_loader.py`) + 测试
@@ -34,9 +33,9 @@
 - [ ] 实现 US-6:容器化部署验证(Dockerfile + docker build 成功)
 - [ ] 本地 CI 自检:ruff + pytest + 覆盖率 >= 80% + 模型 AUC >= 0.75
 - [ ] 创建 CI workflow (`.github/workflows/ci.yml`)
-- [ ] 创建 CD workflow (`.github/workflows/cd.yml`)
-- [ ] 推送 + 创建 PR,CI 全绿后人工合并,CD 自动部署到端口 8888
-- [ ] 验证部署:访问 `http://<SSH_HOST>:8888` 确认两个功能页面正常
+- [x] ~~创建 CD workflow~~ → **CD 押后,后续补**
+- [x] ~~推送 + 创建 PR,CI 全绿后人工合并,CD 自动部署~~ → **CD 押后**
+- [x] ~~验证部署~~ → **CD 押后**
 
 ---
 
@@ -49,6 +48,7 @@
 | 2026-08-02 | 训练排除 `duration` 特征 | `duration`(通话时长)在预测时未知,属数据泄漏;学术界和工业界共识:该特征不可用于真实预测 |
 | 2026-08-02 | 容器内端口 8501 映射主机 8888 | Streamlit 默认 8501;用户要求外部端口 8888 |
 | 2026-08-02 | 仓库开源 | 用户明确要求开源仓库 |
+| 2026-08-02 | CD 押后,先聚焦代码+CI | 用户暂无部署服务器;后续补 CD workflow |
 
 ---
 
