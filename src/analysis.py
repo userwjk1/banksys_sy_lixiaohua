@@ -20,7 +20,7 @@ def get_summary(df: pd.DataFrame, target_col: str = "y") -> dict:
     sub_rate = 0.0
     if target_col in df.columns:
         target = df[target_col]
-        if target.dtype == object:
+        if target.dtype == object or not pd.api.types.is_numeric_dtype(target):
             sub_rate = (target == "yes").mean()
         else:
             sub_rate = target.mean()
@@ -74,7 +74,7 @@ def get_category_stats(
         return pd.DataFrame()
 
     target = df[target_col]
-    if target.dtype == object:
+    if target.dtype == object or not pd.api.types.is_numeric_dtype(target):
         target_binary = target.map({"yes": 1, "no": 0})
     else:
         target_binary = target

@@ -38,7 +38,7 @@ def get_numeric_columns(df: pd.DataFrame) -> list[str]:
 
 def get_categorical_columns(df: pd.DataFrame) -> list[str]:
     """返回 DataFrame 中的分类列名列表（object/category 类型）。"""
-    return df.select_dtypes(include=["object", "category"]).columns.tolist()
+    return df.select_dtypes(include=["object", "category", "string"]).columns.tolist()
 
 
 def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
