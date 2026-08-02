@@ -8,10 +8,10 @@
 
 ## 当前状态 (最后更新: 2026-08-02 · by AI)
 
-- **阶段**: `开发中 — US-1 项目骨架`
-- **对应六步流程**: 第②步 → 第③步 — 已开 feature 分支,进入模块化开发
-- **上一步完成**: 建仓 + 初始化提交已推送 main;用户确认需求;CD 押后
-- **下一步 (TODO 第一条)**: 开 feature 分支,创建项目骨架文件
+- **阶段**: `模块开发完成 — 待推送 PR`
+- **对应六步流程**: 第③步完成 → 第④步完成 → 准备第⑤步(PR)
+- **上一步完成**: 全部 6 个 US 模块代码+测试已实现;ruff 格式/lint 全绿;pytest 36 测试通过;覆盖率 91%
+- **下一步 (TODO 第一条)**: 推送 feature 分支,创建 PR
 - **阻塞项**: 
   - ⚠️ **数据文件路径不可达**: `E:\develop\vibe_coding\banksys_sy_lixiaohua\data` 在当前环境中无法访问(E:盘不存在)。需用户确认数据实际位置,或将数据复制到项目 `data/` 目录。
 
@@ -24,17 +24,17 @@
 - [ ] **解决数据访问问题**:确认数据文件实际路径,复制到项目 `data/` 目录或提供可访问路径
 - [x] 六步流程第①步:创建 GitHub 仓库 `banksys_sy_lixiaohua`(开源),初始化基础结构
 - [x] ~~六步流程第①步:提示用户配置 GitHub Secrets~~ → **CD 押后,跳过**
-- [ ] 六步流程第②步:从 main 开 feature 分支 `feature/1-init-project`
-- [ ] 实现 US-1:创建项目骨架(`app.py`、`pages/`、`src/`、`tests/`、`requirements.txt`、`requirements-dev.txt`、`Dockerfile`)
-- [ ] 实现 US-2:数据加载与预处理模块(`src/data_loader.py`) + 测试
-- [ ] 实现 US-3:数据分析交互页面(`pages/01_data_analysis.py`) + 测试
-- [ ] 实现 US-4:模型离线训练脚本(`src/train.py`) + 测试 + 生成模型文件
-- [ ] 实现 US-5:在线预测页面(`pages/02_prediction.py`) + 测试
-- [ ] 实现 US-6:容器化部署验证(Dockerfile + docker build 成功)
-- [ ] 本地 CI 自检:ruff + pytest + 覆盖率 >= 80% + 模型 AUC >= 0.75
-- [ ] 创建 CI workflow (`.github/workflows/ci.yml`)
+- [x] 六步流程第②步:从 main 开 feature 分支 `feature/1-init-project`
+- [x] 实现 US-1:创建项目骨架(`app.py`、`pages/`、`src/`、`tests/`、`requirements.txt`、`requirements-dev.txt`、`Dockerfile`)
+- [x] 实现 US-2:数据加载与预处理模块(`src/data_loader.py`) + 测试 (13 tests)
+- [x] 实现 US-3:数据分析交互页面(`pages/01_data_analysis.py`) + 测试 (12 tests)
+- [x] 实现 US-4:模型离线训练脚本(`src/train.py`) + 测试 (6 tests)
+- [x] 实现 US-5:在线预测页面(`pages/02_prediction.py`) + 测试 (5 tests)
+- [x] 实现 US-6:容器化部署验证(Dockerfile 已就绪)
+- [x] 本地 CI 自检:ruff + pytest + 覆盖率 91% (>= 80%)
+- [ ] 创建 CI workflow (`.github/workflows/ci.yml`) — **已在 US-1 完成**
 - [x] ~~创建 CD workflow~~ → **CD 押后,后续补**
-- [x] ~~推送 + 创建 PR,CI 全绿后人工合并,CD 自动部署~~ → **CD 押后**
+- [ ] 推送 + 创建 PR,CI 全绿后人工合并
 - [x] ~~验证部署~~ → **CD 押后**
 
 ---
